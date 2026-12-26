@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/securedpdf.svg)](https://www.npmjs.com/package/securedpdf)
 [![npm downloads](https://img.shields.io/npm/dm/securedpdf.svg)](https://www.npmjs.com/package/securedpdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![GitHub](https://img.shields.io/badge/GitHub-CodeByMoriarty%2Fsecurepdf-181717?logo=github)](https://github.com/CodeByMoriarty/securepdf)
+[![GitHub](https://img.shields.io/badge/GitHub-CodeByMoriarty%2Fsecuredpdf-181717?logo=github)](https://github.com/CodeByMoriarty/securedpdf)
 
 Secure PDF generation and protection for Node.js (ESM + CommonJS) and the browser.
 
@@ -991,8 +991,8 @@ Output is written to `examples/output/`.
 ### Development Setup
 
 ```bash
-git clone https://github.com/CodeByMoriarty/securepdf.git
-cd securepdf
+git clone https://github.com/CodeByMoriarty/securedpdf.git
+cd securedpdf
 npm install
 npm test
 ```
@@ -1007,7 +1007,7 @@ npm test
 
 ## Support
 
-Open an issue at the [GitHub repository](https://github.com/CodeByMoriarty/securepdf/issues) for bug reports, feature requests, or questions.
+Open an issue at the [GitHub repository](https://github.com/CodeByMoriarty/securedpdf/issues) for bug reports, feature requests, or questions.
 
 You can also reach the maintainer by email: [alacambradev@gmail.com](mailto:alacambradev@gmail.com)
 

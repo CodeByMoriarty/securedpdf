@@ -65,12 +65,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/CodeByMoriarty/securepdf.git"
+    "url": "https://github.com/CodeByMoriarty/securedpdf.git"
   },
   "bugs": {
-    "url": "https://github.com/CodeByMoriarty/securepdf/issues"
+    "url": "https://github.com/CodeByMoriarty/securedpdf/issues"
   },
-  "homepage": "https://github.com/CodeByMoriarty/securepdf#readme",
+  "homepage": "https://github.com/CodeByMoriarty/securedpdf#readme",
   "engines": {
     "node": ">=18.0.0"
   },
