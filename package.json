@@ -1,6 +1,6 @@
 {
   "name": "securedpdf",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Secure PDF generation and protection for Node.js and the browser: AES-256 encryption, digital signatures, redaction, sanitize, permissions, watermarking, tamper detection, and CLI.",
   "type": "module",
   "main": "./dist/index.cjs",
