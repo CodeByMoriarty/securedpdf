@@ -1,6 +1,6 @@
-# securepdf
+# securedpdf
 
-[![npm version](https://img.shields.io/npm/v/securepdf.svg)](https://www.npmjs.com/package/securepdf)
+[![npm version](https://img.shields.io/npm/v/securedpdf.svg)](https://www.npmjs.com/package/securedpdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-CodeByMoriarty%2Fsecurepdf-181717?logo=github)](https://github.com/CodeByMoriarty/securepdf)
 
@@ -14,7 +14,7 @@ Package for generating and protecting secure PDFs — in Node.js (ESM + CommonJS
 - **Digital Signatures** — PKCS#7 signing with a .p12 certificate, verified natively by Acrobat and other readers, plus programmatic `verifySignature()`; optional RFC 3161 trusted timestamp (`timestampUrl`), and **sign + encrypt combined** in one pass
 - **True Redaction** — `ExistingPDF.redact(['salary', /\d{3}-\d{2}-\d{4}/])` removes terms from the content streams themselves (including kerned TJ fragments), not just a black box on top
 - **Sanitize** — strip embedded JavaScript, OpenAction/actions, attachments, and metadata before sharing
-- **CLI** — `npx securepdf protect|sign|verify|scrub|redact|info in.pdf out.pdf`
+- **CLI** — `npx securedpdf protect|sign|verify|scrub|redact|info in.pdf out.pdf`
 - **Content** — headings with bookmarks, lists, dividers, links, header/footer, page numbers, wrapping tables with repeating headers and column widths, image watermarks, file attachments, `generateForRecipients()` per-recipient traced copies
 - **ESM + CommonJS + Browser** — `import`, `require()`, and a browser build; pure-JS SHA-256/HMAC core
 - **Protect Existing PDFs** — watermark, track, scrub metadata, encrypt, or sign a PDF someone already has
@@ -36,7 +36,7 @@ Package for generating and protecting secure PDFs — in Node.js (ESM + CommonJS
 ## Installation
 
 ```bash
-npm install securepdf
+npm install securedpdf
 ```
 
 Requires Node.js 18 or later (or a modern browser/bundler for the browser build; signing and existing-PDF features are Node-oriented).
@@ -46,7 +46,7 @@ Requires Node.js 18 or later (or a modern browser/bundler for the browser build;
 ## Quick Start
 
 ```javascript
-import { SecurePDF } from 'securepdf';
+import { SecurePDF } from 'securedpdf';
 
 const pdf = new SecurePDF();
 pdf
@@ -64,7 +64,7 @@ await pdf.save('document.pdf');
 ### Basic PDF with Encryption
 
 ```javascript
-import { SecurePDF } from 'securepdf';
+import { SecurePDF } from 'securedpdf';
 
 const pdf = new SecurePDF();
 
@@ -96,7 +96,7 @@ await pdf.save('quarterly-report.pdf');
 ### All Security Features
 
 ```javascript
-import { SecurePDF } from 'securepdf';
+import { SecurePDF } from 'securedpdf';
 
 const pdf = new SecurePDF();
 
@@ -137,7 +137,7 @@ await pdf
 ### Enterprise Document
 
 ```javascript
-import { SecurePDF } from 'securepdf';
+import { SecurePDF } from 'securedpdf';
 
 const recipientId = 'EXEC-CFO-2026';
 const pdf = new SecurePDF({
@@ -184,7 +184,7 @@ const { buffer, contentHash, trackingId, documentId } = await pdf.toBuffer();
 ## What's new in v2.1
 
 ```js
-import { SecurePDF, ExistingPDF } from 'securepdf';
+import { SecurePDF, ExistingPDF } from 'securedpdf';
 
 // Content + per-recipient traced copies
 const memo = new SecurePDF();
@@ -219,12 +219,12 @@ const safe = await (await ExistingPDF.load('report.pdf'))
 CLI:
 
 ```bash
-npx securepdf protect in.pdf out.pdf --password secret123 --no-copy --watermark CONFIDENTIAL
-npx securepdf sign in.pdf out.pdf --p12 cert.p12 --reason Approved --timestamp https://freetsa.org/tsr
-npx securepdf redact in.pdf out.pdf --term salary
-npx securepdf scrub in.pdf out.pdf
-npx securepdf verify signed.pdf
-npx securepdf info in.pdf
+npx securedpdf protect in.pdf out.pdf --password secret123 --no-copy --watermark CONFIDENTIAL
+npx securedpdf sign in.pdf out.pdf --p12 cert.p12 --reason Approved --timestamp https://freetsa.org/tsr
+npx securedpdf redact in.pdf out.pdf --term salary
+npx securedpdf scrub in.pdf out.pdf
+npx securedpdf verify signed.pdf
+npx securedpdf info in.pdf
 ```
 
 Breaking change: `createStream()` now returns a web `ReadableStream` (was a Node `PassThrough` in the unpublished 2.0), so the same code runs in Node and the browser.
@@ -246,7 +246,7 @@ The `securepdf` code is **identical across all databases** — only the query sy
 ### PostgreSQL (`pg`)
 
 ```javascript
-import { SecurePDF } from 'securepdf';
+import { SecurePDF } from 'securedpdf';
 import pg from 'pg';
 
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
@@ -281,7 +281,7 @@ const { buffer } = await pdf.toBuffer();
 ### MySQL (`mysql2`)
 
 ```javascript
-import { SecurePDF } from 'securepdf';
+import { SecurePDF } from 'securedpdf';
 import mysql from 'mysql2/promise';
 
 const pool = mysql.createPool({ host: 'localhost', user: 'root', database: 'mydb' });
@@ -316,7 +316,7 @@ const { buffer } = await pdf.toBuffer();
 ### SQLite (`better-sqlite3`)
 
 ```javascript
-import { SecurePDF } from 'securepdf';
+import { SecurePDF } from 'securedpdf';
 import Database from 'better-sqlite3';
 
 const db = new Database('mydb.sqlite');
@@ -351,7 +351,7 @@ const { buffer } = await pdf.toBuffer();
 ### MongoDB (`mongodb`)
 
 ```javascript
-import { SecurePDF } from 'securepdf';
+import { SecurePDF } from 'securedpdf';
 import { MongoClient } from 'mongodb';
 
 const client = new MongoClient(process.env.MONGO_URI);
@@ -391,7 +391,7 @@ const { buffer } = await pdf.toBuffer();
 ### Mongoose
 
 ```javascript
-import { SecurePDF } from 'securepdf';
+import { SecurePDF } from 'securedpdf';
 import mongoose from 'mongoose';
 
 await mongoose.connect(process.env.MONGO_URI);
@@ -432,7 +432,7 @@ const { buffer } = await pdf.toBuffer();
 ### Prisma
 
 ```javascript
-import { SecurePDF } from 'securepdf';
+import { SecurePDF } from 'securedpdf';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
@@ -471,7 +471,7 @@ This pattern works with any of the database clients above — just swap the quer
 
 ```javascript
 import express from 'express';
-import { SecurePDF } from 'securepdf';
+import { SecurePDF } from 'securedpdf';
 
 const app = express();
 
@@ -738,7 +738,7 @@ Two-layer approach:
 A SHA-256 hash is computed over the document content (text, table cells, images, and metadata) and embedded in the PDF metadata (`ContentHash` key). Pass a secret — `tamperDetect({ secret: '...' })` — to make it HMAC-SHA256, so someone who edits the document cannot recompute a matching hash. Verify integrity programmatically:
 
 ```javascript
-import { verifyContentHash } from 'securepdf';
+import { verifyContentHash } from 'securedpdf';
 
 const result = verifyContentHash(
   savedResult.contentHash,
@@ -752,7 +752,7 @@ console.log(result.message); // "Document integrity verified." or "Document has 
 Or verify a PDF buffer directly — the embedded hash is read back out of the file (unencrypted documents only; metadata is encrypted along with the content otherwise):
 
 ```javascript
-import { verifyPDF } from 'securepdf';
+import { verifyPDF } from 'securedpdf';
 
 const result = verifyPDF(buffer, ['your', 'content', 'parts'], { secret: 'your-secret' });
 ```
@@ -787,7 +787,7 @@ npm install @signpdf/signpdf @signpdf/signer-p12 @signpdf/placeholder-plain node
 ```
 
 ```javascript
-import { SecurePDF, generateSelfSignedCertificate, verifySignature } from 'securepdf';
+import { SecurePDF, generateSelfSignedCertificate, verifySignature } from 'securedpdf';
 import fs from 'node:fs';
 
 // For testing/internal use. Readers show self-signed issuers as
@@ -820,7 +820,7 @@ npm install @cantoo/pdf-lib
 ```
 
 ```javascript
-import { ExistingPDF } from 'securepdf';
+import { ExistingPDF } from 'securedpdf';
 
 const pdf = await ExistingPDF.load('report.pdf'); // or a Buffer; { password } if encrypted
 await pdf
@@ -848,7 +848,7 @@ import {
   EncryptionError,
   BuildError,
   FeatureError,
-} from 'securepdf';
+} from 'securedpdf';
 
 try {
   await pdf.save('output.pdf');
@@ -884,7 +884,7 @@ In addition to the main class, the package exports low-level utilities for advan
 ### Crypto Utilities
 
 ```javascript
-import { sha256, sha256Multi, hmacSha256, generateDocumentId } from 'securepdf';
+import { sha256, sha256Multi, hmacSha256, generateDocumentId } from 'securedpdf';
 
 sha256('some data');                        // → hex string
 sha256Multi(['part1', 'part2'], 'salt');    // → hex string
@@ -907,7 +907,7 @@ import {
   renderQRVerification,
   computeContentHash,
   embedContentHash,
-} from 'securepdf';
+} from 'securedpdf';
 ```
 
 These are exported for advanced integrations or custom PDF builders using `PDFBuilder` directly.
@@ -919,7 +919,7 @@ These are exported for advanced integrations or custom PDF builders using `PDFBu
 The package includes complete type definitions. No additional `@types` package is needed.
 
 ```typescript
-import { SecurePDF, type SaveResult, type PermissionsConfig, type BufferResult } from 'securepdf';
+import { SecurePDF, type SaveResult, type PermissionsConfig, type BufferResult } from 'securedpdf';
 
 const perms: PermissionsConfig = {
   printing: 'lowResolution',

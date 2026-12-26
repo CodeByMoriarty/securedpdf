@@ -1,5 +1,5 @@
 {
-  "name": "securepdf",
+  "name": "securedpdf",
   "version": "1.0.0",
   "description": "Secure PDF generation and protection: AES-256 encryption, digital signatures with RFC 3161 timestamps, redaction, sanitize, permissions, watermarking, tamper detection, forensic tracking, QR verification, CLI, ESM+CJS+browser builds.",
   "type": "module",
