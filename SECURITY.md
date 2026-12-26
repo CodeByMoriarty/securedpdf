@@ -40,7 +40,7 @@ You will be credited in the release notes unless you prefer to remain anonymous.
 
 This policy covers:
 
-- The `securepdf` npm package source code (`src/`, `bin/`, `dist/`)
+- The `securedpdf` npm package source code (`src/`, `bin/`, `dist/`)
 - Cryptographic utilities (`src/utils/crypto.js`)
 - Encryption (`src/features/encryption.js`, `ExistingPDF.encrypt()`)
 - Signing and verification (`src/features/signing.js`)

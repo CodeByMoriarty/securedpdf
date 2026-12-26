@@ -1,7 +1,7 @@
 {
   "name": "securedpdf",
   "version": "1.0.0",
-  "description": "Secure PDF generation and protection: AES-256 encryption, digital signatures with RFC 3161 timestamps, redaction, sanitize, permissions, watermarking, tamper detection, forensic tracking, QR verification, CLI, ESM+CJS+browser builds.",
+  "description": "Secure PDF generation and protection for Node.js and the browser: AES-256 encryption, digital signatures, redaction, sanitize, permissions, watermarking, tamper detection, and CLI.",
   "type": "module",
   "main": "./dist/index.cjs",
   "types": "./src/types/index.d.ts",
@@ -115,7 +115,8 @@
   "module": "./src/index.js",
   "browser": "./dist/browser.mjs",
   "bin": {
-    "secure-pdf": "./bin/secure-pdf.js",
-    "securepdf": "./bin/secure-pdf.js"
+    "securedpdf": "./bin/secure-pdf.js",
+    "securepdf": "./bin/secure-pdf.js",
+    "secure-pdf": "./bin/secure-pdf.js"
   }
 }

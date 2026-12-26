@@ -1,10 +1,29 @@
 # securedpdf
 
 [![npm version](https://img.shields.io/npm/v/securedpdf.svg)](https://www.npmjs.com/package/securedpdf)
+[![npm downloads](https://img.shields.io/npm/dm/securedpdf.svg)](https://www.npmjs.com/package/securedpdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-CodeByMoriarty%2Fsecurepdf-181717?logo=github)](https://github.com/CodeByMoriarty/securepdf)
 
-Package for generating and protecting secure PDFs — in Node.js (ESM + CommonJS) and the browser. Combines AES-256 encryption, digital signatures with RFC 3161 timestamps, sign-and-encrypt in one pass, true redaction, sanitize, granular permissions, visible and forensic watermarking, expiration notices, distribution tracing, QR-based authenticity verification, and cryptographic tamper detection into a single fluent API — for documents you generate and PDFs that already exist. Includes a CLI.
+Secure PDF generation and protection for Node.js (ESM + CommonJS) and the browser.
+
+Generate PDFs with AES-256 encryption, granular permissions, watermarking, and tamper detection, or protect PDFs that already exist: encrypt, sign, redact, sanitize, and track distribution. Digital signatures use PKCS#7 with optional RFC 3161 timestamps, and signing and encryption can be combined in one pass. A CLI is included.
+
+```bash
+npm install securedpdf
+```
+
+```javascript
+import { SecurePDF } from 'securedpdf';
+
+const pdf = new SecurePDF();
+pdf
+  .addText('Hello, Secure World!', { fontSize: 24, bold: true })
+  .watermark('DRAFT')
+  .encrypt('my-password');
+
+await pdf.save('document.pdf');
+```
 
 ---
 
@@ -181,7 +200,7 @@ const { buffer, contentHash, trackingId, documentId } = await pdf.toBuffer();
 
 ---
 
-## What's new in v2.1
+## More examples
 
 ```js
 import { SecurePDF, ExistingPDF } from 'securedpdf';
@@ -227,19 +246,19 @@ npx securedpdf verify signed.pdf
 npx securedpdf info in.pdf
 ```
 
-Breaking change: `createStream()` now returns a web `ReadableStream` (was a Node `PassThrough` in the unpublished 2.0), so the same code runs in Node and the browser.
+`createStream()` returns a web `ReadableStream`, so the same code runs in Node and the browser.
 
 ---
 
 ## Database Integration
 
-`securepdf` does not connect to databases itself — you query your database first, then pass the data into the PDF builder. The core pattern is always the same regardless of which database you use:
+`securedpdf` does not connect to databases itself — you query your database first, then pass the data into the PDF builder. The core pattern is always the same regardless of which database you use:
 
 ```
 Query DB  →  Map results to string[][]  →  Pass to .addTable()
 ```
 
-The `securepdf` code is **identical across all databases** — only the query syntax changes.
+The `securedpdf` code is **identical across all databases** — only the query syntax changes.
 
 ---
 
@@ -839,7 +858,7 @@ Also available: `.metadata({...})`, `.scrubMetadata()` (rebuilds the document so
 
 ## Error Handling
 
-`securepdf` exports structured error classes for precise error handling:
+`securedpdf` exports structured error classes for precise error handling:
 
 ```javascript
 import {
