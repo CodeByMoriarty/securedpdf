@@ -1,0 +1,121 @@
+{
+  "name": "securepdf",
+  "version": "1.0.0",
+  "description": "Secure PDF generation and protection: AES-256 encryption, digital signatures with RFC 3161 timestamps, redaction, sanitize, permissions, watermarking, tamper detection, forensic tracking, QR verification, CLI, ESM+CJS+browser builds.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "types": "./src/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/types/index.d.ts",
+      "browser": "./dist/browser.mjs",
+      "import": "./src/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "dist/",
+    "bin/",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/.bin/jest --forceExit",
+    "test:coverage": "node --experimental-vm-modules node_modules/.bin/jest --coverage --forceExit",
+    "example:basic": "node examples/basic-usage.js",
+    "example:advanced": "node examples/advanced-security.js",
+    "example:enterprise": "node examples/enterprise-document.js",
+    "prepublishOnly": "npm run build && npm test",
+    "example:sign": "node examples/sign-and-protect-existing.js",
+    "build": "node scripts/build.mjs",
+    "example:v21": "node examples/v21-all-in-one.js"
+  },
+  "keywords": [
+    "pdf",
+    "secure",
+    "encrypt",
+    "watermark",
+    "password-protection",
+    "tamper-detection",
+    "qr-code",
+    "pdfkit",
+    "forensic",
+    "document-security",
+    "confidential",
+    "permissions",
+    "expiration",
+    "distribution-tracing",
+    "aes-256",
+    "digital-signature",
+    "sign-pdf",
+    "existing-pdf",
+    "pkcs7",
+    "redact",
+    "sanitize",
+    "cli",
+    "timestamp",
+    "rfc3161",
+    "sign-and-encrypt"
+  ],
+  "author": "CodeByMoriarty <alacambradev@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodeByMoriarty/securepdf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CodeByMoriarty/securepdf/issues"
+  },
+  "homepage": "https://github.com/CodeByMoriarty/securepdf#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "pdfkit": "^0.16.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@jest/globals": "^29.7.0",
+    "@signpdf/placeholder-plain": "^4.1.0",
+    "@signpdf/signer-p12": "^4.1.0",
+    "@signpdf/signpdf": "^4.1.0",
+    "esbuild": "^0.28.2",
+    "jest": "^29.7.0",
+    "node-forge": "^1.4.5"
+  },
+  "peerDependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@signpdf/placeholder-plain": "^4.1.0",
+    "@signpdf/signer-p12": "^4.1.0",
+    "@signpdf/signpdf": "^4.1.0",
+    "node-forge": "^1.4.5"
+  },
+  "peerDependenciesMeta": {
+    "@cantoo/pdf-lib": {
+      "optional": true
+    },
+    "@signpdf/placeholder-plain": {
+      "optional": true
+    },
+    "@signpdf/signpdf": {
+      "optional": true
+    },
+    "@signpdf/signer-p12": {
+      "optional": true
+    },
+    "node-forge": {
+      "optional": true
+    }
+  },
+  "module": "./src/index.js",
+  "browser": "./dist/browser.mjs",
+  "bin": {
+    "secure-pdf": "./bin/secure-pdf.js",
+    "securepdf": "./bin/secure-pdf.js"
+  }
+}
